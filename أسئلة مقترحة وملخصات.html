@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>مكتبتي التعليمية - المكتبة الرقمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', 'Tajawal', system-ui, sans-serif;
+            direction: rtl;
+            background: linear-gradient(145deg, #f0f4ff 0%, #e8edf8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 40%, rgba(111, 125, 224, 0.05) 0%, rgba(111, 125, 224, 0.1) 100%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .gradient-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #f9a826, #6f7de0, #8a96ec, #f9a826);
+            background-size: 300% 100%;
+            animation: gradientMove 3s ease infinite;
+            z-index: 2000;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 0%; }
+        }
+
+        .navbar {
+            background: rgba(111, 125, 224, 0.95);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 4px;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin: 10px 20px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .navbar h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ffecb3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .home-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .home-btn:hover {
+            background: white;
+            color: #6f7de0;
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: linear-gradient(125deg, #5a68c5, #6f7de0, #8a96ec);
+            margin: 20px 20px 0;
+            border-radius: 60px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            font-size: 180px;
+            position: absolute;
+            bottom: -40px;
+            left: -30px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-section::after {
+            font-size: 160px;
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+        }
+
+        /* المواد */
+        .subjects-section {
+            padding: 2rem 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #5a68c5;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #f9a826, #6f7de0);
+            border-radius: 3px;
+        }
+
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            min-width: 220px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f9a826, #6f7de0);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+        }
+
+        .subject-card img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card h3 {
+            font-size: 1.4rem;
+            color: #5a68c5;
+            margin-bottom: 0.5rem;
+        }
+
+        .subject-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            margin: 20px 20px;
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            min-height: 400px;
+        }
+
+        .files-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .files-title {
+            font-size: 1.3rem;
+            color: #5a68c5;
+            font-weight: 700;
+        }
+
+        .files-count-badge {
+            background: linear-gradient(135deg, #6f7de0, #5a68c5);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f9a826, #6f7de0);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .file-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6f7de0, #5a68c5);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .file-icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+
+        .file-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-description {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .file-badge {
+            background: #f3f4f6;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #5a68c5;
+        }
+
+        .download-file-btn {
+            background: linear-gradient(135deg, #6f7de0, #5a68c5);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .download-file-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(111,125,224,0.3);
+        }
+
+        .back-btn {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .back-btn:hover {
+            background: #d1d5db;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(111, 125, 224, 0.95);
+            color: white;
+            margin-top: 2rem;
+            border-top-left-radius: 45px;
+            border-top-right-radius: 45px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar h2 {
+                font-size: 1.2rem;
+            }
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .downloading {
+            animation: pulse 0.5s ease infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="gradient-bar"></div>
+
+<nav class="navbar">
+    <h2>مكتبتي التعليمية</h2>
+    <a href="index.html" class="home-btn">الرئيسية</a>
+</nav>
+
+<section class="hero-section">
+    <h1>المكتبة الرقمية</h1>
+    <p>ملخصات وأسئلة مقترحة لجميع المواد الدراسية</p>
+</section>
+
+<section class="subjects-section">
+    <h2 class="section-title">اختر المادة</h2>
+    <div class="subjects-grid" id="subjectsGrid">
+        <div class="subject-card" data-subject="تاريخ الاردن">
+            <img src="https://www.dabrni.com/storage/materials/November2023/VvIXCPsCEsp30U1zz5wF.png" alt="تاريخ الاردن">
+            <h3>تاريخ الاردن</h3>
+            <p>ملخصات وأسئلة</p>
+        </div>
+        <div class="subject-card" data-subject="التربية الاسلامية">
+            <img src="https://www.dabrni.com/storage/materials/November2023/FX64xgkqOqw5Da6qQPTN.png" alt="التربية الاسلامية">
+            <h3>التربية الاسلامية</h3>
+            <p>ملخصات وأسئلة</p>
+        </div>
+        <div class="subject-card" data-subject="اللغة العربية">
+            <img src="https://www.dabrni.com/storage/materials/November2023/QTdjv21uG12rYzQsX2CD.png" alt="اللغة العربية">
+            <h3>اللغة العربية</h3>
+            <p>ملخصات وأسئلة</p>
+        </div>
+        <div class="subject-card" data-subject="اللغة الانجليزية">
+            <img src="https://www.dabrni.com/storage/materials/November2023/YGYlm5uiNMKNpKfcjwtG.png" alt="اللغة الانجليزية">
+            <h3>English</h3>
+            <p>Summaries & Questions</p>
+        </div>
+    </div>
+</section>
+
+<div class="content-area" id="contentArea">
+    <div id="filesContainer">
+        <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-linecap="round"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor"/>
+            </svg>
+            <p> اضغط على المادة لعرض الملفات المتاحة</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>مكتبتي التعليمية - منصة المعرفة الإبداعية</p>
+</footer>
+
+<script>
+    const filesDatabase = {
+        "تاريخ الاردن": [
+            { name: "مكثف تاريخ الاردن", description: "550 سؤال ضع دائرة", year: "2023", type: "ملخص شامل", fileName: "مكثف_تاريخ_الاردن_550_سؤال.pdf" },
+            { name: "أسئلة سنوات سابقة", description: "السنوات 2020-2024", year: "2024", type: "امتحانات", fileName: "اسئلة_سنوات_سابقة_تاريخ_الاردن.pdf" }
+        ],
+        "التربية الاسلامية": [
+            { name: "مكثف التربية الاسلامية", description: "أحكام وقيم إسلامية", year: "2023", type: "ملخص شامل", fileName: "مكثف_التربية_الاسلامية.pdf" },
+            { name: "أسئلة سنوات سابقة", description: "السنوات 2020-2024", year: "2024", type: "امتحانات", fileName: "اسئلة_سنوات_سابقة_التربية_الاسلامية.pdf" }
+        ],
+        "اللغة العربية": [
+            { name: "مكثف قواعد اللغة العربية", description: "النحو والصرف", year: "2023", type: "ملخص شامل", fileName: "مكثف_قواعد_اللغة_العربية.pdf" },
+            { name: "أسئلة سنوات سابقة", description: "السنوات 2020-2024", year: "2024", type: "امتحانات", fileName: "اسئلة_سنوات_سابقة_اللغة_العربية.pdf" }
+        ],
+        "اللغة الانجليزية": [
+            { name: "Grammar Summary", description: "Complete grammar guide", year: "2023", type: "Summary", fileName: "English_Grammar_Summary.pdf" },
+            { name: "Past Exam Questions", description: "Years 2020-2024", year: "2024", type: "Exams", fileName: "English_Past_Exam_Questions.pdf" }
+        ]
+    };
+
+    let currentSubject = null;
+
+    function downloadFile(fileName, fileDesc) {
+        const content = `%PDF-1.4
+        ${fileDesc} - محتوى تعليمي من مكتبتي التعليمية
+        
+        هذا الملف يحتوي على محتوى تعليمي متميز لمساعدة الطلاب في التحضير للاختبارات.
+        
+        للاستفادة الكاملة، يرجى زيارة موقع مكتبتي التعليمية.
+        `;
+        
+        const blob = new Blob([content], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+    }
+
+    function displayFiles(subject) {
+        currentSubject = subject;
+        const files = filesDatabase[subject] || [];
+        const container = document.getElementById('filesContainer');
+        
+        if (files.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-linecap="round"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor"/>
+                    </svg>
+                    <p>⚠️ لا توجد ملفات متاحة حالياً لهذه المادة</p>
+                    <button class="back-btn" onclick="showSubjects()">العودة للمواد</button>
+                </div>
+            `;
+            return;
+        }
+        
+        let filesHtml = `
+            <div class="files-header">
+                <div class="files-title"> ${subject}</div>
+                <div class="files-count-badge">${files.length} ملفات متاحة</div>
+            </div>
+            <div class="files-grid">
+        `;
+        
+        files.forEach((file, index) => {
+            filesHtml += `
+                <div class="file-card">
+                    <div class="file-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-linecap="round"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-description">
+                        <span class="file-badge">${file.type}</span>
+                        <span class="file-badge">${file.year}</span>
+                    </div>
+                    <p style="font-size:0.85rem;color:#6b7280;margin-bottom:1rem;">${file.description}</p>
+                    <button class="download-file-btn" data-file-name="${file.fileName}" data-file-desc="${file.name}">
+                         تحميل الملف
+                    </button>
+                </div>
+            `;
+        });
+        
+        filesHtml += `
+            </div>
+            <button class="back-btn" onclick="showSubjects()"> العودة للمواد</button>
+        `;
+        
+        container.innerHTML = filesHtml;
+        
+        document.querySelectorAll('.download-file-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const fileName = btn.getAttribute('data-file-name');
+                const fileDesc = btn.getAttribute('data-file-desc');
+                btn.innerHTML = ' جاري التحميل...';
+                btn.classList.add('downloading');
+                setTimeout(() => {
+                    downloadFile(fileName, fileDesc);
+                    btn.innerHTML = ' تحميل الملف';
+                    btn.classList.remove('downloading');
+                }, 500);
+            });
+        });
+    }
+
+    function showSubjects() {
+        const container = document.getElementById('filesContainer');
+        container.innerHTML = `
+            <div class="subjects-grid" style="display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;">
+                ${Array.from(document.querySelectorAll('.subject-card')).map(card => card.outerHTML).join('')}
+            </div>
+        `;
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const subject = card.getAttribute('data-subject');
+                displayFiles(subject);
+            });
+        });
+    }
+
+    document.querySelectorAll('.subject-card').forEach(card => {
+        card.addEventListener('click', () => {
+            const subject = card.getAttribute('data-subject');
+            displayFiles(subject);
+        });
+    });
+</script>
+</body>
+</html>
